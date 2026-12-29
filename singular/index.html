@@ -49,7 +49,7 @@ footer{padding:28px var(--pad) 56px;color:var(--mute);font-size:15px;max-width:7
  #topo{left:12px;right:12px;justify-content:space-between}#topo b{padding:0 8px}#topo nav{display:flex}#topo a{padding:0 10px}
  .hero>div{max-width:none;padding-bottom:22px}.hero{padding:0 16px}.hero h1{font-size:14vw}.hero .lema{font-size:19px;margin-top:14px}.leg{font-size:15.5px}
  .hero{position:relative}.hero::before{content:"";position:absolute;left:0;right:0;top:38svh;height:62svh;background:linear-gradient(to top,var(--bg) 76%,rgba(241,243,243,0));z-index:-1}
- .beat:not(.hero){min-height:155svh;padding:62svh 12px 10svh;align-items:flex-start}.tx{width:100%;padding:20px;gap:11px;border-radius:22px;position:sticky;bottom:12px}.tx li{padding:7px 0;font-size:16px}.fr{padding:12px 14px}#rot div{font-size:12.5px;padding:4px 8px}#rot .pl{font-size:11px;padding:0}
+ .beat:not(.hero){padding:0 12px 12px}.tx{width:100%;padding:20px;gap:11px;border-radius:22px}.tx li{padding:7px 0;font-size:16px}.fr{padding:12px 14px}#rot div{font-size:12.5px;padding:4px 8px}#rot .pl{font-size:11px;padding:0}
  .carta,.of,.calc,.duas{grid-template-columns:1fr}.carta img{position:static;max-width:300px}.carta .tt{font-size:18.5px}
  .ent li,.an li,.tempo li{grid-template-columns:1fr;gap:6px;padding:20px 0}.of{margin-inline:-6px;border-radius:24px}.of li{grid-template-columns:1fr;gap:2px}
  .st{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(-1*var(--pad));padding-inline:var(--pad);scroll-padding-inline:var(--pad)}.st li{flex:0 0 70%;scroll-snap-align:start}
@@ -61,10 +61,16 @@ footer{padding:28px var(--pad) 56px;color:var(--mute);font-size:15px;max-width:7
 .rad{margin-top:52px;background:var(--neon);border-radius:30px;padding:clamp(24px,4vw,52px);display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(24px,5vw,72px);align-items:end}.rad h3{font-size:clamp(34px,4.4vw,64px);letter-spacing:-.045em;margin-bottom:16px}.rad p{font-size:19px;max-width:27em}.rad li{padding:12px 0;border-top:1px solid rgba(26,28,30,.35)}.rad b{display:block;font-size:19px}
 .tesx{margin-top:36px;display:grid;gap:24px;max-width:36em;font-size:clamp(21px,2vw,29px);line-height:1.36;letter-spacing:-.015em}.tesx p:last-child{color:var(--neon)}
 @media(max-width:860px){.mod{grid-template-columns:1fr;gap:28px}.mod>li,.mod>li:first-child{grid-column:auto}.rad{grid-template-columns:1fr;border-radius:24px;margin-inline:-6px}}
+.pin .trilho{height:calc(100svh + 5*46svh)}.pin .pino{position:sticky;top:0;height:100svh;display:grid;overflow:clip}
+.pin .beat{grid-area:1/1;min-height:0!important;height:100svh;padding-block:0!important;opacity:0;transform:translateY(18px);transition:opacity .22s,transform .35s cubic-bezier(.2,.8,.2,1);pointer-events:none}.pin .beat.on{opacity:1;transform:none;transition-delay:.1s}.pin .beat:not(.on) *{pointer-events:none}
+.solo{padding-top:70px}.solo section{padding-block:clamp(44px,6.5vh,84px)}
+@media(max-width:860px){.pin .beat:not(.hero){align-items:flex-end;padding-bottom:12px!important}.pin .hero>div{min-height:0;align-self:flex-end}.solo{padding-top:44px}.solo section{padding-block:40px}.semgl .beat:not(.hero){min-height:0;padding:0 12px 12px}}
+@media(prefers-reduced-motion:reduce){.pin .beat{transition:none;transform:none}}
 </style></head><body>
 <canvas id="c" aria-hidden="true"></canvas><div id="rot" aria-hidden="true"></div>
 <header id="topo"><b>SINGULAR</b><nav style="display:flex"><a href="#carta">Carta</a><a href="#curso">Curso</a><a href="#midia">Mídia</a></nav></header>
 <main>
+<div class="trilho"><div class="pino">
 <section class="beat hero" data-k="0"><div><h1>Você fala.<br>O projeto<br>sai detalhado.</h1><p class="lema">O SINGULAR ensina o arquiteto a montar, no Claude, um sistema que conhece os projetos dele, recebe o modelo 3D e devolve o executivo.</p><p class="leg">Role para ver o caminho em cinco passos. A casa da cena é ilustrativa.</p></div></section>
 
 <section class="beat" data-k="1"><div class="tx"><h2>Primeiro, o banco de projetos</h2><p>O arquiteto abastece o sistema com o que já fez: plantas, detalhes, alturas e correções de obra. Cada projeto novo começa com essa experiência na mesa.</p><dl class="dt"><div><dt>Projetos no meu banco</dt><dd class="num">109</dd></div><div><dt>Regras aprendidas</dt><dd class="num">497</dd></div><div><dt>Falhas catalogadas</dt><dd class="num">211</dd></div></dl><p class="q">O aluno começa com três projetos dele.</p></div></section>
@@ -77,6 +83,7 @@ footer{padding:28px var(--pad) 56px;color:var(--mute);font-size:15px;max-width:7
 
 <section class="beat" data-k="5"><div class="tx"><h2>E sai o projeto detalhado</h2><ul><li><b>DXF</b> para seguir no CAD.</li><li><b>PDF</b> para imprimir e levar à obra.</li><li><b>Link interativo</b> para o cliente abrir no celular.</li><li><b>Quantitativos</b> para orçar e comprar.</li></ul><p class="q">O arquiteto confere tudo antes de emitir. A responsabilidade técnica continua com o profissional habilitado.</p></div></section>
 
+</div></div>
 <div class="solo">
 <section><h2>Esse é o meu banco, no INTEGRA</h2><p class="in">Cada ponto é um projeto, uma regra ou uma falha que não quero repetir. As cores são as disciplinas. O curso ensina o arquiteto a começar o dele.</p><figure><div class="brain" tabindex="0" role="region" aria-label="Imagem do banco de projetos"><img src="img/cerebro.webp" alt="Rede de pontos coloridos ligando projetos e regras de arquitetura, estrutura, elétrica e hidrossanitário" loading="lazy"></div><figcaption class="leg2">Tela real do sistema que uso no escritório, com os projetos identificados só por número.</figcaption></figure></section>
 
